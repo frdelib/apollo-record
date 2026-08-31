@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Apollo Record</title>
+<meta name="description" content="Five recurring objections to the Apollo Moon landings, checked against contemporaneous NASA engineering reports and independent observational records.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23131619'/%3E%3Cpath d='M20.5 21.5a8 8 0 1 1-4.2-14.8 9.2 9.2 0 1 0 8.4 12.1 8 8 0 0 1-4.2 2.7z' fill='%23e7eaec'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Apollo Record">
+<meta property="og:description" content="Five recurring objections to the Apollo Moon landings, checked against contemporaneous NASA engineering reports and independent observational records.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --ground:#F1F2F0;
+  --surface:#FDFDFC;
+  --surface-2:#E8EAE7;
+  --ink:#15181C;
+  --ink-mid:#4A5158;
+  --ink-soft:#6E767E;
+  --rule:#D3D7D3;
+  --rule-soft:#E2E5E2;
+  --accent:#2B5CA8;
+  --accent-soft:#E4EBF5;
+  --accent-ink:#1E4478;
+  --shadow:rgba(20,24,30,.07);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#131619;
+    --surface:#1A1E23;
+    --surface-2:#232830;
+    --ink:#E7EAEC;
+    --ink-mid:#A8B0B8;
+    --ink-soft:#848D96;
+    --rule:#2E343C;
+    --rule-soft:#242A31;
+    --accent:#7FB0E8;
+    --accent-soft:#1C2A3D;
+    --accent-ink:#A9CBF2;
+    --shadow:rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#131619;
+  --surface:#1A1E23;
+  --surface-2:#232830;
+  --ink:#E7EAEC;
+  --ink-mid:#A8B0B8;
+  --ink-soft:#848D96;
+  --rule:#2E343C;
+  --rule-soft:#242A31;
+  --accent:#7FB0E8;
+  --accent-soft:#1C2A3D;
+  --accent-ink:#A9CBF2;
+  --shadow:rgba(0,0,0,.4);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:Spectral,Georgia,'Times New Roman',serif;
+  font-size:17.5px;
+  line-height:1.68;
+  -webkit-font-smoothing:antialiased;
+}
+@media(min-width:1180px){body{font-size:18px;}}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px 96px;}
+
+.masthead{border-bottom:1px solid var(--rule);padding:64px 0 40px;}
+.eyebrow{
+  font-family:'IBM Plex Mono',ui-monospace,monospace;
+  font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-soft);
+  display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:26px;
+}
+.eyebrow .cross{color:var(--accent);}
+h1{
+  font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700;
+  font-size:clamp(2.3rem,5vw,3.9rem);line-height:1.03;letter-spacing:-.022em;
+  margin:0 0 22px;text-wrap:balance;max-width:620px;
+}
+.standfirst{
+  font-size:clamp(1.03rem,2vw,1.2rem);line-height:1.55;color:var(--ink-mid);
+  max-width:560px;margin:0;font-style:italic;
+}
+
+/* Plain flexbox in fixed pixel units: a centred reading column, with the
+   contents rail beside it only when there is room for both. */
+.page{display:block;}
+.col{max-width:720px;margin:0 auto;min-width:0;}
+.rail{display:none;padding-top:70px;}
+@media(min-width:1180px){
+  .page{display:flex;gap:64px;align-items:flex-start;justify-content:center;}
+  .col{flex:0 1 720px;margin:0;}
+  .rail{display:block;flex:0 0 200px;position:sticky;top:36px;}
+}
+.rail-title{
+  font-family:'IBM Plex Mono',ui-monospace,monospace;
+  font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-soft);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--rule);
+}
+.rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;}
+.rail a{
+  display:grid;grid-template-columns:24px 1fr;gap:8px;
+  font-family:Archivo,sans-serif;font-size:12.5px;line-height:1.35;
+  color:var(--ink-mid);text-decoration:none;padding:7px 8px 7px 4px;border-radius:3px;
+  transition:background .15s,color .15s;
+}
+.rail a:hover,.rail a:focus-visible{background:var(--accent-soft);color:var(--accent-ink);}
+.rail .n{
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--accent);
+  padding-top:1px;font-variant-numeric:tabular-nums;
+}
+
+main{padding-top:52px;}
+
+h2{
+  font-family:Archivo,sans-serif;font-weight:700;
+  font-size:clamp(1.45rem,3vw,1.95rem);line-height:1.14;letter-spacing:-.016em;
+  margin:0 0 18px;text-wrap:balance;
+}
+h3{
+  font-family:Archivo,sans-serif;font-weight:600;
+  font-size:clamp(1.06rem,2vw,1.22rem);line-height:1.28;letter-spacing:-.008em;
+  margin:44px 0 14px;text-wrap:balance;color:var(--ink);
+}
+.sec + .sec{margin-top:76px;}
+.sec-head{
+  display:flex;align-items:baseline;gap:14px;
+  padding-bottom:20px;margin-bottom:26px;border-bottom:2px solid var(--ink);
+}
+.sec-num{
+  font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px;
+  letter-spacing:.1em;color:var(--accent);padding-top:6px;flex:none;
+  font-variant-numeric:tabular-nums;
+}
+.sec-head h2{margin:0;}
+
+p{margin:0 0 19px;}
+strong{font-weight:600;color:var(--ink);}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent);}
+a:hover{border-bottom-color:var(--accent);}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;}
+
+ul,ol{margin:0 0 20px;padding-left:1.15em;}
+li{margin-bottom:9px;padding-left:.15em;}
+li::marker{color:var(--accent);}
+
+.reseau{display:flex;justify-content:center;gap:56px;margin:52px 0;color:var(--rule);}
+.reseau span{display:block;width:11px;height:11px;position:relative;}
+.reseau span::before,.reseau span::after{content:"";position:absolute;background:currentColor;}
+.reseau span::before{left:50%;top:0;width:1px;height:100%;transform:translateX(-50%);}
+.reseau span::after{top:50%;left:0;height:1px;width:100%;transform:translateY(-50%);}
+.reseau span:nth-child(2){color:var(--accent);}
+
+blockquote{
+  margin:24px 0;padding:20px 22px 20px 24px;background:var(--surface);
+  border-left:3px solid var(--accent);border-radius:0 4px 4px 0;
+  box-shadow:0 1px 2px var(--shadow);font-size:16.5px;line-height:1.62;color:var(--ink);
+}
+blockquote p{margin:0 0 13px;}
+blockquote p:last-child{margin-bottom:0;}
+.src{
+  display:block;font-family:'IBM Plex Mono',monospace;
+  font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);
+  margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid var(--rule-soft);
+  font-style:normal;font-weight:500;
+}
+
+.key{margin:28px 0;padding:22px 24px;background:var(--accent-soft);border-radius:4px;font-size:16.5px;line-height:1.6;}
+.key p{margin:0 0 12px;}
+.key p:last-child{margin:0;}
+.key-label{
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent-ink);font-weight:600;display:block;margin-bottom:9px;
+}
+
+.tw{overflow-x:auto;margin:28px 0;-webkit-overflow-scrolling:touch;}
+table{
+  border-collapse:collapse;width:100%;min-width:440px;
+  font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;line-height:1.5;
+  font-variant-numeric:tabular-nums;
+}
+caption{
+  text-align:left;font-family:'IBM Plex Mono',monospace;font-size:10.5px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);padding-bottom:10px;
+}
+th{
+  text-align:left;font-weight:600;color:var(--ink);padding:9px 14px 9px 0;
+  border-bottom:1.5px solid var(--ink);font-size:11px;letter-spacing:.06em;
+  text-transform:uppercase;white-space:nowrap;
+}
+td{padding:10px 14px 10px 0;border-bottom:1px solid var(--rule-soft);color:var(--ink-mid);vertical-align:top;}
+td:first-child{color:var(--ink);font-weight:500;}
+td strong{color:var(--ink);font-weight:600;}
+tr:last-child td{border-bottom:none;}
+
+.claims{margin:30px 0 0;}
+.claim-row{
+  display:grid;grid-template-columns:26px 1fr auto;gap:16px;align-items:baseline;
+  padding:14px 0;border-bottom:1px solid var(--rule-soft);
+}
+.claim-row:last-child{border-bottom:none;}
+.claim-n{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums;}
+.claim-t{font-size:16px;line-height:1.45;color:var(--ink);}
+.claim-go{
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft);text-decoration:none;border:none;white-space:nowrap;
+}
+.claim-go:hover{color:var(--accent);}
+
+.sources{margin-top:80px;padding-top:44px;border-top:2px solid var(--ink);}
+.src-group{margin-bottom:32px;}
+.src-group h4{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;
+  margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--rule-soft);
+}
+.src-group ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;}
+.src-group li{
+  display:grid;grid-template-columns:30px 1fr;gap:10px;margin:0;
+  font-size:14.5px;line-height:1.5;color:var(--ink-mid);
+}
+.src-group li .num{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);padding-top:3px;font-variant-numeric:tabular-nums;}
+.src-group li a{font-family:'IBM Plex Mono',monospace;font-size:12px;word-break:break-all;}
+.src-group li cite{font-style:italic;color:var(--ink);}
+
+@media(max-width:600px){
+  body{font-size:16.5px;}
+  .wrap{padding:0 20px 64px;}
+  .masthead{padding:44px 0 32px;}
+  main{padding-top:36px;}
+  .sec + .sec{margin-top:58px;}
+  blockquote{padding:16px 16px 16px 18px;font-size:15.5px;}
+  .claim-row{grid-template-columns:22px 1fr;}
+  .claim-go{grid-column:2;padding-top:4px;}
+}
+@media(prefers-reduced-motion:no-preference){
+  .masthead,main > .sec:nth-child(1){animation:rise .5s ease-out both;}
+  main > .sec:nth-child(1){animation-delay:.06s;}
+}
+@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="page">
+
+  <nav class="rail" aria-label="Contents">
+    <div class="rail-title">Contents</div>
+    <ol>
+      <li><a href="#intro"><span class="n">—</span><span>Introduction</span></a></li>
+      <li><a href="#independent"><span class="n">01</span><span>Evidence not from NASA</span></a></li>
+      <li><a href="#computer"><span class="n">02</span><span>The guidance computer</span></a></li>
+      <li><a href="#propulsion"><span class="n">03</span><span>Launch propulsion</span></a></li>
+      <li><a href="#return"><span class="n">04</span><span>Returning from the surface</span></a></li>
+      <li><a href="#photos"><span class="n">05</span><span>The photographic record</span></a></li>
+      <li><a href="#artemis"><span class="n">06</span><span>Repeating flight tests</span></a></li>
+      <li><a href="#alternative"><span class="n">07</span><span>Scale of the alternative</span></a></li>
+      <li><a href="#criteria"><span class="n">08</span><span>Assessing a claim</span></a></li>
+      <li><a href="#conclusion"><span class="n">—</span><span>Conclusion</span></a></li>
+      <li><a href="#sources"><span class="n">→</span><span>Sources</span></a></li>
+    </ol>
+  </nav>
+
+  <div class="col">
+
+<header class="masthead">
+  <div class="eyebrow">
+    <span class="cross">✛</span>
+    <span>Technical review</span>
+    <span>·</span>
+    <span>Primary engineering documentation and independent observational records</span>
+  </div>
+  <h1>The Apollo Record</h1>
+  <p class="standfirst">Five recurring objections to the Apollo lunar landings, examined against the engineering reports written at the time and the observations held by institutions outside the United States.</p>
+</header>
+
+  <main>
+
+  <section class="sec" id="intro">
+    <div class="sec-head">
+      <span class="sec-num">—</span>
+      <h2>Introduction</h2>
+    </div>
+
+    <p>Between July 1969 and December 1972, twelve people walked on the Moon. The claim that they did not has circulated ever since, and it is usually argued from a small set of specific technical objections rather than from any general theory. Five recur more than the rest.</p>
+
+    <div class="claims">
+      <div class="claim-row"><span class="claim-n">01</span><span class="claim-t">The Apollo photographs are inconsistent or unconvincing</span><a class="claim-go" href="#photos">§05</a></div>
+      <div class="claim-row"><span class="claim-n">02</span><span class="claim-t">The United States lacked liquid rocket propulsion adequate to the payload</span><a class="claim-go" href="#propulsion">§03</a></div>
+      <div class="claim-row"><span class="claim-n">03</span><span class="claim-t">Current missions should land directly rather than repeat flight tests</span><a class="claim-go" href="#artemis">§06</a></div>
+      <div class="claim-row"><span class="claim-n">04</span><span class="claim-t">There is no clear account of the return from the surface to the orbiter and to Earth</span><a class="claim-go" href="#return">§04</a></div>
+      <div class="claim-row"><span class="claim-n">05</span><span class="claim-t">Semiconductor technology of the period was too primitive</span><a class="claim-go" href="#computer">§02</a></div>
+    </div>
+
+    <h3>How a claim of this kind can be tested</h3>
+
+    <p>Most objections to Apollo have the structure <em>"X was impossible, therefore the landings were staged."</em> The argument has two halves, and the first is where it usually fails. If X turns out to have been documented, routine, or straightforwardly explained, the conclusion never arises. Testing the premise is both easier and more decisive than arguing about motive.</p>
+
+    <div class="key">
+      <span class="key-label">Three propositions frequently conflated</span>
+      <p><strong>"Humans cannot do this."</strong> A claim about physics.<br>
+      <strong>"This organisation could not have done this, at that time."</strong> A claim about industrial capability.<br>
+      <strong>"This new vehicle is not yet certified to do this."</strong> A claim about flight testing.</p>
+      <p>These require different kinds of evidence, and separating them resolves a substantial part of the dispute.</p>
+    </div>
+
+    <p>No single item settles the question. What carries weight is that many partially independent records — engine development reports, flight telemetry, film indexes, radio tracking by other countries, rock chemistry measured in laboratories on four continents, and orbital photographs taken decades afterwards by other space agencies — must agree with one another, and do.</p>
+  </section>
+
+  <section class="sec" id="independent">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2>Evidence that does not originate with NASA</h2>
+    </div>
+
+    <p>If the concern is that NASA is an unreliable narrator of its own achievements, then NASA documents citing NASA documents cannot resolve it. A useful starting point is the record held by institutions with no stake in the agency's reputation.</p>
+
+    <h3>Radio tracking from England</h3>
+
+    <p>Jodrell Bank Observatory, operated by the University of Manchester, tracked Apollo 11 in July 1969. At the same time it was tracking <strong>Luna 15</strong>, an uncrewed Soviet spacecraft then at the Moon, attempting to collect a soil sample and return it to Earth before the American crew got home.</p>
+
+    <p>Sir Bernard Lovell recorded audio during those hours. The observatory describes the recording as containing:</p>
+
+    <blockquote>
+      <span class="src">Jodrell Bank Observatory · University of Manchester</span>
+      <p>"the voices of the Apollo astronauts…and we can also hear the signals from Luna 15"</p>
+    </blockquote>
+
+    <p>together with the control room reacting to Luna 15's final descent — <em>"it's landing"</em>, <em>"it's going down much too fast"</em> — and Lovell noting <em>"a change in the orbit of Luna 15 to take it closer to the US landing site."</em></p>
+
+    <p>The significance lies in what the recording physically is. A British institution independently pointed a radio telescope at the Moon, received transmissions arriving from that direction, and simultaneously received a separate signal from a Soviet vehicle it was also following. Radio direction-finding does not depend on trust: a dish points somewhere, signals arrive from the direction it points, and the delay corresponds to the distance. Reproducing that record would have required deceiving Manchester's radio astronomers in real time, in a manner consistent with an independent Soviet mission they were separately observing.</p>
+
+    <h3>Japanese orbital imaging</h3>
+
+    <p>In 2008, the Japan Aerospace Exploration Agency's <strong>SELENE (Kaguya)</strong> orbiter examined the Apollo 15 landing site with its Terrain Camera.</p>
+
+    <blockquote>
+      <span class="src">JAXA press release · 20 May 2008</span>
+      <p>"the 'halo' generated by the Apollo 15 lunar module engine exhaust plume that was detected in the data from Terrain Camera (TC) image."</p>
+      <p>"The reflectivity of the 'halo' area became brighter than the original one by the Apollo 15 lunar module engine exhaust plume and the probable 'halo' area was confirmed."</p>
+      <p>…"the world's first report on the detection of the 'halo' through observations after the end of the Apollo program."</p>
+    </blockquote>
+
+    <p>Kaguya's camera could not resolve the lander itself. What it registered was a change in the brightness of the ground across an area surrounding the recorded landing point: the descent engine had blown fine surface dust outward, leaving a lighter patch. This is a physical consequence of a rocket descending onto a dusty airless surface, detected by a Japanese instrument thirty-six years later, at the coordinates NASA had published.</p>
+
+    <h3>Indian orbital imaging</h3>
+
+    <p>India's <strong>Chandrayaan-2</strong> carries the highest-resolution camera yet flown at the Moon, at roughly 0.25 metres per pixel. It photographed the Apollo 11 descent stage on 2 April 2021 and the Apollo 12 descent stage on 5 April 2021. Surface disturbance and trackways are visible at the Apollo 12 site.</p>
+
+    <p>South Korea's Danuri orbiter also imaged the Apollo 11 site in 2023. That result carries less weight here, because Danuri carries one Korean-built camera and one camera supplied by NASA; only the Korean instrument's imagery is independent of American hardware.</p>
+
+    <p>Taken together: equipment remains at the published coordinates, and has been photographed by two space agencies that are national competitors of the United States, either of which would have gained considerably by reporting the sites empty.</p>
+
+    <h3>The lunar samples</h3>
+
+    <p>Apollo returned 2,196 samples totalling 382 kilograms. The material was distributed to laboratories in Europe, Asia, Australia and the Americas, and has been analysed continuously for more than five decades by researchers with no professional interest in defending NASA — including, during that period, Soviet scientists.</p>
+
+    <p>Lunar rock differs from terrestrial rock in ways that are neither subtle nor reproducible in a workshop:</p>
+
+    <ul>
+      <li><strong>It contains no water.</strong> Terrestrial rocks almost invariably contain hydrated minerals, because Earth has water and an atmosphere. The Apollo samples are anhydrous to a degree no terrestrial rock matches.</li>
+      <li><strong>Solar-wind gases are implanted in the outermost few tens of nanometres of individual grains.</strong> On a body without an atmosphere the solar wind strikes the surface directly, driving helium, neon and argon ions into grain surfaces. The isotopic ratios match the Sun rather than the Earth. Producing this signature requires millions of years of unshielded exposure.</li>
+      <li><strong>Exposed grains carry micrometeorite impact pits</strong>, again possible only in the absence of an atmosphere.</li>
+    </ul>
+
+    <p>There is also an independent control. The Soviet <strong>Luna 16, 20 and 24</strong> probes robotically returned roughly 300 grams of lunar soil from sites other than the Apollo landing zones, with no American involvement whatever. The Soviet and American materials are consistent with each other and unlike anything terrestrial.</p>
+
+    <h3>The position of the Soviet Union</h3>
+
+    <p>In 1969 the Soviet Union operated its own deep-space tracking network, ran a competing lunar programme, had a spacecraft at the Moon during Apollo 11, and had a substantial national interest in embarrassing the United States. It was, by then, visibly losing the race. Had the landings been staged, the USSR was equipped to detect it and strongly motivated to say so.</p>
+
+    <p>It made no such claim. Soviet media reported the landing, and Soviet scientists worked on the returned samples.</p>
+
+    <h3>The limits of the retroreflector evidence</h3>
+
+    <p>Three Apollo missions left arrays of mirrors on the lunar surface, and observatories still bounce laser pulses off them to measure the Earth–Moon distance. This is often presented as conclusive, and it is weaker than that. It establishes that specific hardware sits at those coordinates. Because Soviet robotic missions also placed reflectors on the Moon, a reflector alone does not establish that a person delivered it.</p>
+
+    <p>It remains meaningful — the Apollo 15 array is substantially larger than the robotic ones — but it belongs among the corroborating evidence rather than the decisive evidence.</p>
+  </section>
+
+  <div class="reseau"><span></span><span></span><span></span></div>
+
+  <section class="sec" id="computer">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2>The guidance computer and the state of 1960s electronics</h2>
+    </div>
+
+    <p>The objection that semiconductor technology was primitive in 1969 rests on a correct premise. It was primitive, and more so than is generally appreciated. The conclusion does not follow from it, for reasons the engineering record sets out explicitly.</p>
+
+    <h3>What was in the spacecraft</h3>
+
+    <p>The Apollo Guidance Computer was designed and built by the MIT Instrumentation Laboratory, later the Charles Stark Draper Laboratory. Its characteristics were recorded by Eldon C. Hall, who led its development, in a 1972 report on the machine's reliability history. The Block II version flew on every crewed mission.</p>
+
+    <div class="tw">
+      <table>
+        <caption>Apollo Guidance Computer, Block II</caption>
+        <tbody>
+          <tr><td>Word length</td><td>15 bits plus parity</td></tr>
+          <tr><td>Erasable memory (RAM)</td><td><strong>2,048 words</strong></td></tr>
+          <tr><td>Fixed memory (ROM)</td><td><strong>36,864 words</strong></td></tr>
+          <tr><td>Instruction set</td><td>34 normal instructions</td></tr>
+          <tr><td>Memory cycle time</td><td>11.7 microseconds</td></tr>
+          <tr><td>Addition time</td><td>23.4 microseconds</td></tr>
+          <tr><td>Logic gates</td><td>5,600</td></tr>
+          <tr><td>Weight</td><td>70 pounds</td></tr>
+          <tr><td>Power consumption</td><td>55 watts</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>By any modern measure this is a trivial machine — roughly two thousand words of working memory, a clock in the low megahertz, and less processing capacity than a contemporary washing machine controller. It is also precisely what the documentation describes as having been flown, which is worth noting: a fabricated account of a technological triumph would be unlikely to specify a computer this limited.</p>
+
+    <h3>Integrated circuits, adopted early and with caution</h3>
+
+    <blockquote>
+      <span class="src">Hall, <em>Reliability History of the Apollo Guidance Computer</em>, MIT Draper Laboratory, January 1972 · §2.1</span>
+      <p>"Integrated circuits were in development by the semiconductor industry during the late 1950s under Air Force sponsorship. In late 1961, MIT/DL evaluated a number of integrated circuits for the APOLLO guidance computer."</p>
+      <p>"Reliability, power consumption, noise generation, and noise susceptibility were the primary subjects of concern in the use of integrated circuits in the AGC. The performance of the units under evaluation was sufficient to justify their exclusive use for the logic section of the computer."</p>
+    </blockquote>
+
+    <p>The first Block I machine "emerged in late 1962 with integrated circuit logic." The AGC was among the earliest computers built entirely from integrated circuits, and for a period the programme consumed a significant share of total United States integrated-circuit production. The technology was immature, and Apollo is part of the reason it did not remain so.</p>
+
+    <h3>How immature components were accommodated</h3>
+
+    <blockquote>
+      <span class="src">Hall 1972 · §3.3, Design Philosophy</span>
+      <p>"The electrical, mechanical, and thermal designs for the AGC followed a philosophy of overdesign, that is, one of providing capability in excess of identified requirements."</p>
+      <p>"In the area of electrical design, the general philosophy was to make circuits <strong>as simple as possible, restrict the operating speed</strong>, minimize the component power consumption, and provide adequate operating margins when subjected to extremes of power supply voltages and thermal environments."</p>
+      <p>"Standardization of circuit types was maximized at the expense of total component count. The use of several different types of circuit elements which would tend to reduce the total component count was avoided."</p>
+    </blockquote>
+
+    <p>The machine was deliberately run more slowly than its components permitted, and deliberately built from more parts than necessary, because standardising on a few well-characterised circuit types was judged safer than optimising the count. Immature technology was compensated for by discarding performance in exchange for margin.</p>
+
+    <p>This reflects the actual requirement. Apollo did not need a fast computer. It needed one that would produce a correct result, on schedule, every time, in vacuum, under launch vibration and radiation exposure, with no possibility of repair. Reliability under those conditions is a different engineering problem from raw speed, and the report states which one governed:</p>
+
+    <blockquote>
+      <span class="src">Hall 1972 · §2, Development</span>
+      <p>"The desire for reliability beyond the state-of-the-art in digital computers was one of the most important driving forces which impacted the development and production of the computer."</p>
+    </blockquote>
+
+    <h3>Memory that was woven by hand</h3>
+
+    <p>The 36,864 words of program storage used a technology called <strong>core rope memory</strong>:</p>
+
+    <blockquote>
+      <span class="src">Hall 1972 · §2.1</span>
+      <p>"The rope memory, being a transformer type, depends for its information storage on the patterns with which its sensing wires are woven at the time of manufacture. Once a rope memory is built, its information content is fixed and is unalterable by electrical excitation."</p>
+    </blockquote>
+
+    <p>A wire threaded through a small magnetic ring represented a one; a wire routed around it represented a zero. Programs were physically woven by hand, by textile workers at Raytheon, over a period of weeks. The technique was chosen for its storage density and because information held that way could not be corrupted by electrical noise. It also meant that flight software had to be finalised months before launch.</p>
+
+    <h3>The program alarms during the Apollo 11 descent</h3>
+
+    <p>In the final minutes of the lunar descent — the first instance roughly five minutes before touchdown, with further occurrences during the approach — the guidance computer raised a series of alarms, numbered 1202 and 1201. Mission control judged them survivable and the landing continued.</p>
+
+    <p>Peter Adler, one of the MIT Instrumentation Laboratory engineers who wrote the Lunar Module software, explains the codes:</p>
+
+    <blockquote>
+      <span class="src">Peter Adler, MIT Instrumentation Laboratory · NASA Apollo Lunar Surface Journal</span>
+      <p>"if there were no VAC areas available, the program would branch to the Alarm/Abort routine and set Alarm 1201. Similarly, if no core sets were available, the program would branch to Alarm/Abort and set Alarm 1202."</p>
+    </blockquote>
+
+    <p>A "core set" was a block of working memory allocated to a scheduled task; a "VAC area" was additional temporary storage for tasks requiring it. Both alarms therefore indicate that the computer had exhausted a pool of memory needed to schedule new work.</p>
+
+    <blockquote>
+      <span class="src">Adler · the cause</span>
+      <p>"repeated jobs to process rendezvous radar data (that of course were not really there) were scheduled because a misconfiguration of the radar switches. Thus, the core sets got filled up and a 1202 alarm was generated."</p>
+    </blockquote>
+
+    <blockquote>
+      <span class="src">Adler · the recovery</span>
+      <p>"The software rebooted and reinitialized the computer, and then restarted selected programs at a point in their execution flow near where they had been when the restart occurred."</p>
+    </blockquote>
+
+    <p>A switch left in the wrong position caused the computer to be interrupted repeatedly to process radar measurements that did not exist. Each interruption scheduled a task; the tasks consumed the available memory. The system detected the exhaustion, restarted, and re-established only high-priority functions — descent guidance, engine throttle control, crew displays — from saved state, while the spurious radar tasks did not resume. It discarded low-value work and continued flying, repeatedly, during the most critical phase of the mission.</p>
+
+    <div class="key">
+      <span class="key-label">Why this detail carries weight</span>
+      <p>This is a priority-scheduled control system degrading gracefully under overload, in two thousand words of memory. It is also the kind of detail that is not invented: a fabricated account would be unlikely to include a memory-exhaustion fault in the task scheduler, assign it a numeric code, attribute it to a misconfigured switch, and describe the machine surviving through checkpointed restart.</p>
+    </div>
+
+    <h3>The software is publicly available</h3>
+
+    <p>The <strong>Virtual AGC</strong> project hosts the flight software itself — <em>Luminary</em> for the Lunar Module and <em>Colossus</em> for the Command Module — in numerous mission-specific versions. The code was transcribed by volunteers from page scans of the original program listings, including scans supplied by MIT's Dibner Institute and Museum. The project also distributes an assembler and an emulator:</p>
+
+    <blockquote>
+      <span class="src">Virtual AGC project · ibiblio.org/apollo</span>
+      <p><strong>yaYUL</strong> — "an assembler, capable of converting AGC4 assembly language programs like Luminary or Colossus…into the binary executable format (a 'core rope')"</p>
+      <p><strong>yaAGC</strong> — "an emulation of the AGC CPU"</p>
+    </blockquote>
+
+    <p>The Apollo flight software can therefore be read, assembled and executed on an ordinary computer today. It comprises tens of thousands of lines of assembly language, extensively commented, attributed to named individuals, and containing the navigation routines, the throttle control laws, the restart logic responsible for the behaviour described above, and a version history tracking changes mission by mission.</p>
+  </section>
+
+  <div class="reseau"><span></span><span></span><span></span></div>
+
+  <section class="sec" id="propulsion">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2>Launch propulsion</h2>
+    </div>
+
+    <p>The objection that the United States lacked adequate liquid propulsion inverts the record. Liquid propulsion is specifically what the Saturn V used, and it was not a new technology in 1969.</p>
+
+    <h3>The Saturn V</h3>
+
+    <div class="tw">
+      <table>
+        <caption>All three stages burned liquid propellant</caption>
+        <thead><tr><th>Stage</th><th>Engines</th><th>Propellants</th><th>Thrust</th></tr></thead>
+        <tbody>
+          <tr><td>S-IC (first)</td><td>5 × F-1</td><td>Liquid oxygen + RP-1 kerosene</td><td>~7,500,000 lbf</td></tr>
+          <tr><td>S-II (second)</td><td>5 × J-2</td><td>Liquid oxygen + liquid hydrogen</td><td>~1,000,000–1,150,000 lbf</td></tr>
+          <tr><td>S-IVB (third)</td><td>1 × J-2</td><td>Liquid oxygen + liquid hydrogen</td><td>~200,000–230,000 lbf</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <blockquote>
+      <span class="src">NASA · Independent Review of the Failure Modes of F-1 Engine and Propellants System</span>
+      <p>"The force that lifted the rocket overcoming the gravitational force during the first stage of the flight was provided by a cluster of five F-1 rocket engines, each of them developing over 1.5 million pounds of thrust. The F-1 Rocket engine used RP-1 (Rocket Propellant-1, commercially known as Kerosene), as fuel with lox (liquid Oxygen) as oxidizer."</p>
+      <p>"The Engine features include a bell-shaped thrust chamber with a 10:1 expansion ratio, with a detachable, conical nozzle extension, which increases the thrust chamber expansion ratio to 16:1. The thrust chamber is cooled regeneratively by fuel. Gas generator exhaust gases cool the nozzle extension. Liquid oxygen and RP-1 fuel are supplied to the thrust chamber by a single turbo pump powered by a gas generator."</p>
+    </blockquote>
+
+    <p>Each term describes liquid-engine machinery. A turbopump is a high-speed pump driven by a turbine, used to force propellant into the combustion chamber against very high pressure. Regenerative cooling circulates the fuel through channels in the chamber wall before burning it, preventing the chamber from melting. A gas-generator cycle burns a small quantity of propellant separately to drive that turbine. Solid rocket motors have none of these features; they consist essentially of a shaped mass of propellant inside a casing.</p>
+
+    <h3>How a liquid rocket produces thrust</h3>
+
+    <p>A common intuition behind this objection is of an enormous quantity of fuel being ignited at once. That is not how a liquid rocket works.</p>
+
+    <p>Fuel and oxidiser are held in separate tanks. Pumps move them continuously, at a controlled rate, into a combustion chamber where they burn and exhaust through a nozzle. At any given instant only a small fraction of the stored propellant is burning.</p>
+
+    <div class="key">
+      <span class="key-label">Thrust equation</span>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:15px;"><strong>F = ṁ·v<sub>e</sub> + (p<sub>e</sub> − p<sub>a</sub>)·A<sub>e</sub></strong></p>
+      <p>The mass flow rate multiplied by the exhaust velocity, plus a term accounting for pressure differences at the nozzle exit. Thrust is a <em>rate</em> of propellant consumption, not a single combustion event. The stored propellant is a supply being fed to a burner rather than an explosion awaiting ignition.</p>
+    </div>
+
+    <p>The genuine engineering difficulties were correspondingly specific: building turbopumps able to move propellant at the necessary rate without failing, suppressing combustion instability — the F-1's most serious development problem, eventually resolved by redesigning the injector after numerous engines were destroyed in testing — preventing the chamber from melting, and igniting five engines in a reliable sequence.</p>
+
+    <h3>The relevant science long predated the programme</h3>
+
+    <div class="tw">
+      <table>
+        <caption>Established well before the hardware existed</caption>
+        <tbody>
+          <tr><td>1903</td><td>Tsiolkovsky publishes the rocket equation</td></tr>
+          <tr><td>1923</td><td>Oberth, <em>Die Rakete zu den Planetenräumen</em></td></tr>
+          <tr><td>1925</td><td>Hohmann derives the minimum-energy transfer orbit, before any rocket had reached space</td></tr>
+          <tr><td>1926</td><td>Goddard flies the first liquid-fuelled rocket</td></tr>
+          <tr><td>1942</td><td>The V-2 flies: liquid-fuelled, turbopump-fed, gyroscopically guided, mass-produced</td></tr>
+          <tr><td>1957</td><td>Sputnik</td></tr>
+          <tr><td>1961</td><td>Gagarin</td></tr>
+          <tr><td>1961–62</td><td>Houbolt argues for lunar orbit rendezvous; NASA adopts it</td></tr>
+          <tr><td>1969</td><td>Apollo 11</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>By 1969 liquid rocketry was forty-three years old. Turbopump-fed liquid-fuelled ballistic missiles had been operational for a quarter of a century, and there was direct personnel continuity: Wernher von Braun directed V-2 engineering and subsequently led Marshall Space Flight Center, where the Saturn V was developed.</p>
+
+    <p>The underlying mathematics was older still. Walter Hohmann worked out the efficient method of transferring between orbits in 1925, when the state of the art in rocketry was Goddard's experiments in a field. The physics of reaching the Moon was settled decades before any vehicle could act on it.</p>
+
+    <p>This is why Apollo is better understood as an industrial achievement than a scientific one. Nothing new was discovered about gravitation in the 1960s. What occurred was the conversion of established physics into working hardware, on a fixed deadline, by an effort that at its peak consumed roughly four percent of the United States federal budget and employed some 400,000 people.</p>
+  </section>
+
+  <div class="reseau"><span></span><span></span><span></span></div>
+
+  <section class="sec" id="return">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2>Returning from the lunar surface</h2>
+    </div>
+
+    <p>The question of how a crew left the Moon, rejoined the orbiting spacecraft and returned to Earth is the most reasonable of the five objections, and the least often answered directly. The mission architecture was designed around this problem specifically.</p>
+
+    <h3>The asymmetry between launching from Earth and from the Moon</h3>
+
+    <div class="tw">
+      <table>
+        <caption>Two very different problems</caption>
+        <thead><tr><th></th><th>Earth launch</th><th>Lunar ascent</th></tr></thead>
+        <tbody>
+          <tr><td>Surface gravity</td><td>9.81 m/s²</td><td>1.62 m/s² (one sixth)</td></tr>
+          <tr><td>Atmosphere</td><td>Dense — drag, loads, streamlining</td><td>None</td></tr>
+          <tr><td>Velocity change required</td><td>~9.4 km/s</td><td>~1.9 km/s</td></tr>
+          <tr><td>Mass at liftoff</td><td>~2,970,000 kg</td><td>~4,900 kg</td></tr>
+          <tr><td>Thrust required</td><td>7,500,000 lbf</td><td><strong>3,500 lbf</strong></td></tr>
+          <tr><td>Launch structure</td><td>Purpose-built</td><td>The descent stage, left in place</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The Saturn V's first stage produced approximately 2,100 times the thrust of the lunar ascent engine, and the launch vehicle was around 600 times the mass of the vehicle that lifted off the Moon.</p>
+
+    <p>The intuition that leaving the Moon must have resembled leaving Earth is mistaken by two to three orders of magnitude. The absence of an atmosphere removes drag, aerodynamic loading and any need for a streamlined shape. One-sixth gravity reduces the weight to be supported correspondingly. The ascent vehicle carried no heat shield, no service module, no week of consumables and no descent stage — those either remained in orbit or stayed on the surface.</p>
+
+    <h3>The ascent engine</h3>
+
+    <blockquote>
+      <span class="src">Humphries &amp; Taylor, <em>Apollo Experience Report: Ascent Propulsion System</em>, NASA TN D-7082, March 1973</span>
+      <p>"The ascent propulsion subsystem (APS) had to operate satisfactorily to return the crewmen safely from the lunar surface. It was imperative that the system be as simple as possible to increase its reliability. Therefore, the primary considerations in the design and development of the APS were simplicity and reliability, whereas the secondary considerations were performance and weight."</p>
+    </blockquote>
+
+    <p>Performance and weight were treated as secondary considerations on a spacecraft, which indicates how absolute the reliability requirement was: the engine had a single opportunity to function, with no possibility of rescue.</p>
+
+    <p>The design accordingly eliminated potential failure points:</p>
+
+    <blockquote>
+      <span class="src">TN D-7082 · design rationale</span>
+      <p>"Pressure-fed engines were selected to decrease complexity by eliminating the need for pumps, associated moving parts, and controls. High-pressure gaseous helium (stored at ambient temperature) was selected for the pressurizing fluid."</p>
+      <p>"A single-engine concept was chosen to simplify the vehicle control system requirements and thereby increase total system reliability."</p>
+    </blockquote>
+
+    <p>There were no turbopumps. Helium stored at approximately 3,150 pounds per square inch forced the propellant out of the tanks — no turbine, no rotating shaft, no bearings.</p>
+
+    <blockquote>
+      <span class="src">TN D-7082 · propellants and requirements</span>
+      <p>"The liquid propellants for the APS were nitrogen tetroxide (oxidizer) and an equal mixture of hydrazine and unsymmetrical dimethylhydrazine (fuel). A total of 5213 pounds of propellant was required, of which 196 pounds was residual."</p>
+      <p>"To meet guidance requirements, the APS was required to produce 3500 pounds of thrust, to fire for a total duration of 550 seconds…"</p>
+    </blockquote>
+
+    <p>These propellants are <strong>hypergolic</strong>: they ignite spontaneously on contact with one another. The engine therefore required no ignition system at all — nothing to spark and nothing that could fail to light. Opening two valves produced thrust.</p>
+
+    <p>The result was a fixed-thrust engine with no throttle, consisting of two tanks, two valves, a pressurised gas bottle and a nozzle: close to the simplest possible device that qualifies as a rocket engine, by design.</p>
+
+    <h3>Recorded performance on Apollo 11</h3>
+
+    <blockquote>
+      <span class="src">TN D-7082 · Flight Performance, Apollo 11 Mission</span>
+      <p>"The Apollo 11 mission (LM-6) was the third manned flight of the LM, the fifth manned flight of the Block II CSM, and the fourth manned flight of a Saturn V launch vehicle. The primary objective of the mission was to perform the first manned lunar landing and return.</p>
+      <p>Burn time for the APS lunar lift-off maneuver was 434.9 seconds. Upon completion of the insertion maneuver, the ascent stage docked with the CSM, and the crew transfer and equipment transfer were effected. Approximately 3.5 hours later, the ascent stage was jettisoned. All APS performance parameters were well within their respective limits."</p>
+    </blockquote>
+
+    <p>Seven minutes and fifteen seconds of engine firing carried the ascent stage from the lunar surface into orbit.</p>
+
+    <h3>The character of the documentation</h3>
+
+    <p>The same report describes an anomaly on Apollo 10. During the first ascent-engine firing, a propellant-quantity caution light triggered a master alarm. The cause was traced to the propellants not having settled properly in their tanks before ignition; that vehicle's tanks had been filled to only fifty percent, "the least on any flown vehicle." The duration of the thruster firing used to settle the propellants was increased for subsequent missions.</p>
+
+    <p>Records of this kind — a false caution light produced by liquid shifting in a partly filled tank, and the procedural adjustment that followed — constitute the bulk of genuine engineering documentation. They serve no promotional purpose, and they recur throughout the Apollo technical reports.</p>
+
+    <h3>Lunar orbit rendezvous</h3>
+
+    <p>The mission's structure follows from a decision taken in 1961–62. <strong>Lunar orbit rendezvous</strong>, advocated by John Houbolt at NASA's Langley Research Center against considerable internal resistance, is why Apollo could be flown with a single launch vehicle.</p>
+
+    <p>The alternative approach — flying the entire spacecraft to the surface and back — requires landing and then re-launching everything needed for the return journey, including the heat shield and the propellant for departure. Under the rocket equation, that mass compounds severely: additional propellant is needed to lift the propellant. Houbolt's proposal was to leave most of the spacecraft in lunar orbit and descend in a minimal, expendable lander.</p>
+
+    <p>This is why the Lunar Module separated into two parts. The <strong>descent stage</strong> carried the landing engine, landing legs and surface equipment down, then remained on the Moon and served as the launch platform. Only the <strong>ascent stage</strong> — the crew cabin, the single engine and the collected samples — returned to orbit. It is also why one crew member remained in the Command and Service Module, which carried the heat shield, the consumables and the engine required for the journey home.</p>
+
+    <h3>Docking</h3>
+
+    <blockquote>
+      <span class="src">NASA · <em>Apollo Experience Report: The Docking System</em></span>
+      <p>"The decision to accomplish the lunar landing mission by use of the lunar orbit rendezvous technique required that a docking system be developed to allow (1) spacecraft modules to be structurally joined, (2) intravehicular transfer of the crew and equipment, and (3) separation of the modules. …Docking systems that were considered for the Apollo Program included both impact and nonimpact systems; a probe and drogue impact system was selected."</p>
+    </blockquote>
+
+    <p>A probe mounted on the Command Module engaged a cone-shaped drogue on the Lunar Module, drew the two vehicles together, and twelve latches sealed the connecting ring. The crew then opened the tunnel and transferred by hand.</p>
+
+    <p>Orbital rendezvous was not a novel manoeuvre by 1969. It had been demonstrated repeatedly in Earth orbit during the Gemini programme from 1965 onward, and in lunar orbit on Apollo 10, which flew this exact profile — undocking, descending to within about fifteen kilometres of the surface, discarding the descent stage and rendezvousing again — two months before Apollo 11.</p>
+
+    <h3>The return to Earth</h3>
+
+    <p>The final phase is the least intuitive and the least demanding.</p>
+
+    <ul>
+      <li><strong>Trans-Earth injection.</strong> A single firing of the Service Module engine, of roughly one kilometre per second, departed lunar orbit onto a trajectory intersecting Earth. After that burn the propulsion system was essentially finished.</li>
+      <li><strong>Coast.</strong> Approximately three days without propulsion. The spacecraft fell toward Earth in a gravitational field fully described by Newton in 1687, requiring only small mid-course corrections.</li>
+      <li><strong>Atmospheric entry.</strong> The spacecraft was not slowed by rocket power. The Command Module entered the atmosphere at roughly eleven kilometres per second, and the atmosphere performed the deceleration, converting kinetic energy into heat that an ablative heat shield carried away by charring and eroding.</li>
+    </ul>
+
+    <div class="key">
+      <span class="key-label">Why the return is cheaper than the outbound journey</span>
+      <p>The Earth's atmosphere — the principal reason launching is expensive — is what makes arriving comparatively cheap. The spacecraft had to enter within a fairly narrow corridor, too steep an angle causing destructive heating and too shallow an angle causing it to skip back out, but the deceleration itself required no propellant. Three parachutes and an ocean landing completed the return.</p>
+    </div>
+  </section>
+
+  <div class="reseau"><span></span><span></span><span></span></div>
+
+  <section class="sec" id="photos">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <h2>The photographic record</h2>
+    </div>
+
+    <p>Objections concerning the Apollo photographs typically concern the number of cameras carried, the colour rendition of the images, and features such as the small crosses visible in surface photographs. Each is addressed in documentation written at the time.</p>
+
+    <h3>The cameras carried</h3>
+
+    <blockquote>
+      <span class="src">NASA · <em>Apollo 11 Lunar Photography</em> (NSSDC 70-06)</span>
+      <p>"The camera equipment carried by Apollo 11 consisted of one 70-mm Hasselblad electric camera, two Hasselblad 70-mm lunar surface superwide-angle cameras, one Hasselblad EL data camera, two 16-mm Maurer data acquisition cameras, and one 35-mm lunar surface closeup stereoscopic camera."</p>
+    </blockquote>
+
+    <p>That is seven film cameras — four Hasselblads of three distinct types, two Maurer motion picture cameras and one close-up stereoscopic camera. Two television cameras were also carried: a colour camera in the Command Module and the black-and-white surface camera that transmitted the first steps. The total number of imaging devices was therefore nine.</p>
+
+    <div class="tw">
+      <table>
+        <caption>Apollo 11 imaging systems</caption>
+        <thead><tr><th>Camera</th><th>Location</th><th>Lens</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Hasselblad Electric</td><td>Command Module</td><td>80 / 250 mm</td><td>Motor-driven advance</td></tr>
+          <tr><td>Hasselblad Superwide (×2)</td><td>Lunar Module</td><td>38 mm</td><td>Manually wound</td></tr>
+          <tr><td>Hasselblad EL Data</td><td>Lunar Module</td><td>60 mm Biogon</td><td>Chest-mounted, reseau grid</td></tr>
+          <tr><td>Maurer DAC (×2)</td><td>One per module</td><td>5/10/18/75 mm; 18 mm</td><td>16 mm cine, 1–24 fps</td></tr>
+          <tr><td>Close-up stereoscopic</td><td>Lunar surface</td><td>—</td><td>35 mm, soil detail</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The camera used for most lunar surface photography, the Hasselblad EL Data Camera, was mounted on a bracket on the front of the astronaut's suit and operated by a trigger on the handle. It had no viewfinder. The surface photographs were taken by men who could not see what they were framing, wearing pressurised gloves — a fact worth holding in mind when a composition appears unusual.</p>
+
+    <h3>Film stocks and colour</h3>
+
+    <blockquote>
+      <span class="src">Sasser, <em>Photographic Summary of Apollo 11 Mission</em> · Apollo 11 Preliminary Science Report, NASA SP-214</span>
+      <p>"The black and white photography was taken on type 3400 Panatomic-X film emulsion on a 2.5-mil Estar polyester base. Ektachrome EF SO-168 color film on a 2.5-mil Estar polyester base was exposed on the lunar surface. The higher speed of this color film was expected to be more suitable for lunar surface photography because of the low light levels anticipated and confirmed to exist on the lunar surface. Other color 70-mm exposures of the Earth and Moon were taken on Ektachrome MS SO-368 color reversal film on a 2.5-mil Estar polyester base."</p>
+    </blockquote>
+
+    <p>This answers the question of colour consistency directly. Several different film stocks were flown for different purposes: a faster colour emulsion for the dimly lit lunar surface, a different colour stock for bright subjects such as the Earth and the Moon seen from a distance, and black-and-white film in addition.</p>
+
+    <p>Different photographic emulsions render colour differently; this is a basic property of film. Observations that Apollo 11 frames are not consistent in colour are therefore correct, and the explanation was published in a NASA science report in 1969. Compounding this, any individual image encountered today has passed through some combination of duplication, printing, scanning and digital processing across five decades, so colour differences between two versions of nominally the same photograph are expected rather than anomalous.</p>
+
+    <p>The same report records that "During the mission, 9 magazines of 70-mm film and 13 magazines of 16-mm film were exposed," that Command Module photographs used 80 mm or 250 mm lenses, and that lunar surface photography used 80 mm and 60 mm lenses.</p>
+
+    <h3>The crosses on the images</h3>
+
+    <blockquote>
+      <span class="src">Photographic Summary of Apollo 11 Mission</span>
+      <p>"The small crosses seen in the lunar surface photography are reseau marks that are used for calibration purposes during postflight data reduction."</p>
+    </blockquote>
+
+    <blockquote>
+      <span class="src">NSSDC 70-06 · Hasselblad EL Data Camera</span>
+      <p>"A reseau grid was set in front of the image plane to provide photogrammetric information in the analysis of the photography."</p>
+    </blockquote>
+
+    <p>A glass plate etched with a precise grid was mounted immediately in front of the film. The crosses were printed onto every frame so that analysts could correct for distortion introduced by the film and lens and take accurate measurements from the images — the method by which the terrain around the Lunar Module was mapped. Two separate NASA documents from 1969 and 1970 describe the grid and its purpose.</p>
+
+    <p>This also accounts for a frequently cited observation, that some crosses appear to disappear behind bright objects. The marks are thin and dark, printed over the image. Where the underlying exposure is very bright, the mark is overwhelmed within the film emulsion or lost during subsequent printing and scanning. The effect is a property of overexposure and occurs in terrestrial photography as well.</p>
+
+    <h3>Examining specific images</h3>
+
+    <p>A claim about "the Apollo photographs" collectively cannot be evaluated. A claim about a specified frame can, because Apollo images carry identifiers of the form <strong>AS11-40-5903</strong>, specifying mission, film magazine and frame number. Any such frame can be traced through the 1971 NASA frame index, which lists every frame with its magazine and film stock; the 70 mm photographic catalog, organised by magazine and frame; and the Apollo Image Archive at Arizona State University, which holds high-resolution scans of the original flight film.</p>
+
+    <p>From these it is possible to establish which camera and lens produced a given image, which film stock it was exposed on, the position of the Sun and the spacecraft at the time, and how the unprocessed scan compares with any processed version in circulation.</p>
+
+    <p>One characteristic of the archive is relevant on its own. Because it contains the unprocessed film, it also contains the poorly framed exposures, the blank frames, the images obstructed by a hand or thumb, the accidental exposures and the duplicates — approximately what would be expected of people operating a chest-mounted camera without a viewfinder while wearing pressurised gloves. A constructed photographic record would be expected to contain the successful photographs. The actual record contains everything, in magazine sequence, with the errors preserved in place.</p>
+  </section>
+
+  <div class="reseau"><span></span><span></span><span></span></div>
+
+  <section class="sec" id="artemis">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <h2>Why current missions repeat flight tests</h2>
+    </div>
+
+    <p>The objection that Artemis should be able to land directly, rather than conducting preparatory flights, rests on a conflation of physics with vehicle certification.</p>
+
+    <h3>Artemis II</h3>
+
+    <p>Artemis II launched on 1 April 2026 from Kennedy Space Center. Reid Wiseman, Victor Glover and Christina Koch of NASA, together with Jeremy Hansen of the Canadian Space Agency, flew around the Moon and returned to a splashdown in the Pacific Ocean off San Diego on 10 April 2026, after a mission lasting nine days, one hour and thirty-two minutes. At their farthest point the crew were 252,756 miles from Earth, the greatest distance humans have travelled. It was the first crewed flight of the Orion spacecraft and the first human flight beyond low Earth orbit since Apollo 17.</p>
+
+    <h3>Two separate propositions</h3>
+
+    <p>The objection treats the following as equivalent:</p>
+
+    <ul>
+      <li><em>Humans can travel to the Moon and return</em> — established between 1968 and 1972.</li>
+      <li><em>This particular vehicle, built by different contractors, with new engines, avionics, software and spacesuits, is certified to carry this crew safely</em> — established by nothing Apollo did.</li>
+    </ul>
+
+    <p>Flight testing qualifies vehicles, not physical possibility. No flight-test programme accepts the successful operation of an entirely different vehicle fifty years earlier as certification evidence for a new one. Proceeding directly to a crewed landing on a spacecraft that had never previously flown with a crew would be the anomalous decision.</p>
+
+    <h3>Apollo followed the same sequence</h3>
+
+    <div class="tw">
+      <table>
+        <caption>Apollo's own qualification programme</caption>
+        <thead><tr><th>Mission</th><th>Purpose</th><th>Landing</th></tr></thead>
+        <tbody>
+          <tr><td>Apollo 7</td><td>Crewed Command and Service Module test, Earth orbit</td><td>No</td></tr>
+          <tr><td>Apollo 8</td><td>Crewed lunar orbit, no lander carried</td><td>No</td></tr>
+          <tr><td>Apollo 9</td><td>Crewed Lunar Module test, Earth orbit</td><td>No</td></tr>
+          <tr><td>Apollo 10</td><td>Full mission rehearsal; descended to ~15 km, then rendezvoused</td><td>No</td></tr>
+          <tr><td>Apollo 11</td><td>First landing</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Apollo 10 flew the complete mission profile and deliberately stopped fifteen kilometres short of the surface. If the objection were sound it would apply with equal force to Apollo 10, and would have argued against the rehearsal that made Apollo 11 possible. Artemis II occupies the same position in the sequence as Apollo 8.</p>
+
+    <h3>Why the capability required rebuilding</h3>
+
+    <p>The remaining element of the objection is the assumption that a capability, once achieved, is retained. Industrially, it is not.</p>
+
+    <p>Apollo was a production system: Saturn V assembly lines, F-1 and J-2 engine manufacturing, Lunar Module and Command Module production, several thousand subcontractors, specialised tooling, test facilities and tens of thousands of trained personnel. Production ended. Tooling was scrapped. Suppliers left the sector or ceased trading. The workforce retired. American human spaceflight was redirected first to Skylab, then to the Space Shuttle, then to the International Space Station.</p>
+
+    <p>What persists is documented knowledge, which is not the same as capability. Complete Saturn V drawings exist. No supplier now manufactures an F-1 injector plate to the original process specification, because a significant part of that process resided in the practical skill of the people who performed it. A drawing describes an artefact; it does not reconstitute the industrial system that produced it.</p>
+
+    <p>The pattern is familiar in other technical fields. An organisation may retain the complete source code for a system it has not built in fifteen years, and still be unable to produce a working copy: the compiler version is gone, dependencies are unrecorded, the build machines were retired, internal libraries have no surviving maintainers. Nothing was lost in the ordinary sense, and the capability to deliver the product nonetheless decayed. Reconstructing it is a new project requiring new testing, rather than a matter of retrieval. Apollo represents that situation at national industrial scale across five decades.</p>
+  </section>
+
+  <div class="reseau"><span></span><span></span><span></span></div>
+
+  <section class="sec" id="alternative">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <h2>The scale of the alternative</h2>
+    </div>
+
+    <p>The preceding sections argue from the technical record. It is also worth stating what the alternative hypothesis requires, since this is seldom set out in full. Staging the Apollo programme would have required:</p>
+
+    <ul>
+      <li><strong>Maintaining the silence of approximately 400,000 people for fifty-seven years</strong>, across prime contractors, subcontractors, tracking stations and foreign partners, without a deathbed account or a documentary leak — through the same decades that produced the Pentagon Papers, Watergate, Iran-Contra and the large-scale disclosures of the 2010s.</li>
+      <li><strong>Deceiving the Soviet Union</strong>, which possessed independent tracking capability, an active competing lunar programme, a spacecraft at the Moon during Apollo 11, and every incentive to expose a fraud.</li>
+      <li><strong>Deceiving independent observatories</strong>, including one that received signals from the direction of the Moon with the correct light-time delay and recorded them alongside those of a Soviet probe.</li>
+      <li><strong>Manufacturing 382 kilograms of rock</strong> that is anhydrous, carries solar-wind gases implanted at solar isotopic ratios within the outermost nanometres of individual grains, and shows micrometeorite pitting — and which has withstood fifty years of analysis in laboratories on four continents using instruments that did not exist at the time of the supposed fabrication.</li>
+      <li><strong>Placing hardware at the precise published coordinates</strong>, so that Japanese and Indian spacecraft could photograph it decades later.</li>
+      <li><strong>Producing a complete and internally consistent real-time flight control system</strong> in period-appropriate assembly language for a machine with two thousand words of memory, including its development history, its defects and its fault-recovery behaviour, and publishing it for inspection.</li>
+      <li><strong>Generating tens of thousands of pages of technical documentation</strong> in which engineering problems, failures, redesigns and spurious caution lights are described with mundane accuracy and cross-reference one another correctly.</li>
+    </ul>
+
+    <p>On this accounting the fabrication is more difficult, more expensive and dependent on the discretion of more people than the mission it was intended to replace.</p>
+  </section>
+
+  <section class="sec" id="criteria">
+    <div class="sec-head">
+      <span class="sec-num">08</span>
+      <h2>Criteria for assessing a specific claim</h2>
+    </div>
+
+    <p>Consistency requires that this analysis be subject to the same standards it applies. A finding that would genuinely require explanation is one that is specific, sourced and reproducible. Examples would include:</p>
+
+    <ul>
+      <li>a named photographic frame whose shadow geometry is inconsistent with a single light source at the Sun elevation documented for that timestamp;</li>
+      <li>a passage in the published flight software that could not have executed on the documented hardware;</li>
+      <li>a mass or velocity-change budget in the mission reports that does not balance;</li>
+      <li>an analysis from an established laboratory reporting terrestrial hydration signatures in Apollo sample material.</li>
+    </ul>
+
+    <p>Findings of this kind can be checked, and would carry weight if substantiated.</p>
+
+    <p>Claims that cannot serve this purpose include an image reproduced without a frame identifier, a colour difference between two processed versions of a single photograph, a shadow that appears irregular on uneven ground, or an assertion that a scene does not look correct. These are not necessarily offered in bad faith, but they cannot be tested, and an untestable observation cannot move the question in either direction.</p>
+
+    <p>The practical consequence is that any photographic objection should be attached to a frame identifier, and any engineering objection to a document and a page. Both are available, and both can be examined.</p>
+  </section>
+
+  <section class="sec" id="conclusion">
+    <div class="sec-head">
+      <span class="sec-num">—</span>
+      <h2>Conclusion</h2>
+    </div>
+
+    <p>Each of the five objections examined here fails at the level of its premise rather than its reasoning.</p>
+
+    <p>Saturn V used liquid-propellant engines of a type that had been flying in some form since 1926 and in turbopump-fed military service since 1942. The return from the lunar surface was accomplished by a deliberately minimal pressure-fed engine producing about one two-thousandth of the launch vehicle's thrust, in an environment without atmosphere and at one-sixth gravity, using a mission architecture designed specifically to make that manoeuvre small. The guidance computer was indeed primitive, and the engineering record states plainly that its designers compensated by restricting its speed and over-specifying its margins; its flight software remains publicly readable and executable. The photographic inconsistencies that prompt suspicion are documented in NASA reports published in 1969 and 1970, and follow from the use of several film stocks and a photogrammetric calibration grid. Current missions repeat flight tests because flight testing certifies vehicles rather than physics, exactly as Apollo itself did across four preparatory missions before the first landing.</p>
+
+    <p>Supporting all of this is a body of evidence that does not originate with NASA: a British observatory's simultaneous recording of Apollo 11 and a Soviet probe; Japanese detection of surface disturbance at a landing site; Indian photographs of the remaining hardware; lunar material analysed worldwide and consistent with independently returned Soviet samples; and the absence of any contradiction from the one adversary equipped and motivated to provide it.</p>
+
+    <p>The record is internally coherent and does not require a fabrication hypothesis to explain it.</p>
+  </section>
+
+  <div class="sources" id="sources">
+    <h2 style="margin-bottom:26px;">Sources</h2>
+
+    <div class="src-group">
+      <h4>Guidance computer and electronics</h4>
+      <ol>
+        <li><span class="num">01</span><span>Hall, Eldon C., <cite>Reliability History of the Apollo Guidance Computer</cite>, MIT Charles Stark Draper Laboratory, January 1972. <a href="https://ntrs.nasa.gov/citations/19750004273">ntrs.nasa.gov/citations/19750004273</a></span></li>
+        <li><span class="num">02</span><span><cite>Apollo Guidance Computer Program, Block I and Block II — Final Report</cite>, 1969. <a href="https://ntrs.nasa.gov/citations/19700015154">ntrs.nasa.gov/citations/19700015154</a></span></li>
+        <li><span class="num">03</span><span>Adler, Peter (MIT Instrumentation Laboratory), "Program Alarms," NASA Apollo Lunar Surface Journal. <a href="https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.1201-pa.html">nasa.gov/…/a11.1201-pa.html</a></span></li>
+        <li><span class="num">04</span><span>Virtual AGC — Luminary and Colossus flight software, assembler and CPU emulator. <a href="https://www.ibiblio.org/apollo/">ibiblio.org/apollo</a> · <a href="https://github.com/virtualagc/virtualagc">github.com/virtualagc/virtualagc</a></span></li>
+      </ol>
+    </div>
+
+    <div class="src-group">
+      <h4>Launch propulsion</h4>
+      <ol>
+        <li><span class="num">05</span><span><cite>Independent Review of the Failure Modes of F-1 Engine and Propellants System</cite>. <a href="https://ntrs.nasa.gov/citations/20030093580">ntrs.nasa.gov/citations/20030093580</a></span></li>
+        <li><span class="num">06</span><span><cite>Rocketdyne F-1, Saturn V First Stage Engine</cite>. <a href="https://ntrs.nasa.gov/citations/20100027316">ntrs.nasa.gov/citations/20100027316</a></span></li>
+        <li><span class="num">07</span><span><cite>Rocketdyne J-2, Saturn V 2nd and 3rd Stage Engine</cite>. <a href="https://ntrs.nasa.gov/citations/20100027318">ntrs.nasa.gov/citations/20100027318</a></span></li>
+        <li><span class="num">08</span><span><cite>Remembering the Giants: Apollo Rocket Propulsion Development</cite>. <a href="https://ntrs.nasa.gov/citations/20100027314">ntrs.nasa.gov/citations/20100027314</a></span></li>
+      </ol>
+    </div>
+
+    <div class="src-group">
+      <h4>Return from the Moon</h4>
+      <ol>
+        <li><span class="num">09</span><span>Humphries, C. E. &amp; Taylor, R. E., <cite>Apollo Experience Report: Ascent Propulsion System</cite>, NASA TN D-7082, March 1973. <a href="https://ntrs.nasa.gov/citations/19730010173">ntrs.nasa.gov/citations/19730010173</a></span></li>
+        <li><span class="num">10</span><span><cite>Apollo Experience Report: The Docking System</cite>. <a href="https://ntrs.nasa.gov/citations/19720018207">ntrs.nasa.gov/citations/19720018207</a></span></li>
+        <li><span class="num">11</span><span><cite>Apollo Lunar Descent and Ascent Trajectories</cite>. <a href="https://ntrs.nasa.gov/citations/19700024568">ntrs.nasa.gov/citations/19700024568</a></span></li>
+        <li><span class="num">12</span><span>Hansen, J. R., <cite>Enchanted Rendezvous: John C. Houbolt and the Genesis of the Lunar-Orbit-Rendezvous Concept</cite>. <a href="https://ntrs.nasa.gov/citations/19960014824">ntrs.nasa.gov/citations/19960014824</a></span></li>
+      </ol>
+    </div>
+
+    <div class="src-group">
+      <h4>Photography</h4>
+      <ol>
+        <li><span class="num">13</span><span>Sasser, J. H., <cite>Photographic Summary of Apollo 11 Mission</cite>, in <cite>Apollo 11 Preliminary Science Report</cite>, NASA SP-214. <a href="https://ntrs.nasa.gov/citations/19700000726">ntrs.nasa.gov/citations/19700000726</a></span></li>
+        <li><span class="num">14</span><span><cite>Apollo 11 Lunar Photography</cite> (NSSDC 70-06). <a href="https://ntrs.nasa.gov/citations/19720010768">ntrs.nasa.gov/citations/19720010768</a></span></li>
+        <li><span class="num">15</span><span><cite>Apollo 11 Photography: 70-mm, 16-mm and 35-mm Frame Index</cite>. <a href="https://ntrs.nasa.gov/citations/19720010771">ntrs.nasa.gov/citations/19720010771</a></span></li>
+        <li><span class="num">16</span><span><cite>Apollo 11 70-mm Photographic Catalog</cite>. <a href="https://ntrs.nasa.gov/citations/19720010769">ntrs.nasa.gov/citations/19720010769</a></span></li>
+        <li><span class="num">17</span><span>Apollo Image Archive, Arizona State University. <a href="http://apollo.sese.asu.edu/">apollo.sese.asu.edu</a></span></li>
+      </ol>
+    </div>
+
+    <div class="src-group">
+      <h4>Independent observation</h4>
+      <ol>
+        <li><span class="num">18</span><span>Jodrell Bank Observatory, <cite>The Moon Landing and Jodrell Bank</cite>. <a href="https://www.jodrellbank.net/explore/stories/the-moon-landing-and-jodrell-bank/">jodrellbank.net/…/the-moon-landing-and-jodrell-bank</a></span></li>
+        <li><span class="num">19</span><span>JAXA, <cite>The "halo" area around Apollo 15 landing site observed by Terrain Camera on SELENE (KAGUYA)</cite>, 20 May 2008. <a href="https://global.jaxa.jp/press/2008/05/20080520_kaguya_e.html">global.jaxa.jp/press/2008/05/20080520_kaguya_e.html</a></span></li>
+        <li><span class="num">20</span><span>ISRO, Chandrayaan-2 Orbiter High Resolution Camera imagery of the Apollo 11 and 12 sites, April 2021. <a href="https://www.isro.gov.in/">isro.gov.in</a></span></li>
+        <li><span class="num">21</span><span>NASA/ILRS, <cite>Apollo and Luna Reflector Information</cite>. <a href="https://ilrs.gsfc.nasa.gov/missions/satellite_missions/current_missions/ap11_reflector.html">ilrs.gsfc.nasa.gov/…/ap11_reflector.html</a></span></li>
+        <li><span class="num">22</span><span>NASA Science, <cite>Apollo Samples Yield New Information about the Moon</cite>. <a href="https://science.nasa.gov/science-research/planetary-science/astrobiology/nasas-apollo-samples-yield-new-information-about-the-moon/">science.nasa.gov/…/apollo-samples-yield-new-information</a></span></li>
+      </ol>
+    </div>
+
+    <div class="src-group">
+      <h4>Orbital imaging and Artemis</h4>
+      <ol>
+        <li><span class="num">23</span><span>NASA Science, <cite>Apollo 11 Landing Site From Dawn to Dusk</cite>. <a href="https://science.nasa.gov/resource/apollo-11-landing-site-from-dawn-to-dusk/">science.nasa.gov/resource/apollo-11-landing-site-from-dawn-to-dusk</a></span></li>
+        <li><span class="num">24</span><span>NASA, <cite>Artemis II</cite> mission page. <a href="https://www.nasa.gov/mission/artemis-ii/">nasa.gov/mission/artemis-ii</a></span></li>
+        <li><span class="num">25</span><span>NASA, <cite>Liftoff! NASA Launches Astronauts on Historic Artemis Moon Mission</cite>. <a href="https://www.nasa.gov/news-release/liftoff-nasa-launches-astronauts-on-historic-artemis-moon-mission/">nasa.gov/news-release/liftoff-nasa-launches-astronauts</a></span></li>
+      </ol>
+    </div>
+  </div>
+
+  </main>
+
+  </div><!-- /col -->
+</div><!-- /page -->
+</div><!-- /wrap -->
+</body>
+</html>
